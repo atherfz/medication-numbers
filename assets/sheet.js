@@ -30,7 +30,7 @@
 
   function show(sig, j) {
     const c = V[cond], list = sig ? c.sig : c.ns;
-    if (!list.length) return;
+    if (!list || !list.length) return;
     const [nm, , a, p, nnh] = list[j], [base, ex] = split(a, p);
     icons($("#arr"), [[base, "var(--base)"], [ex, "var(--extra)", sig ? 1 : .45]]);
     $("#arr").setAttribute("aria-label", `${fmt(a)} in 100 on ${BRAND}, ${fmt(p)} in 100 on placebo`);
@@ -47,6 +47,7 @@
     const max = Math.max(10, Math.ceil(Math.max(0, ...all.map(r => r[2])) / 10) * 10);
     document.querySelectorAll(".pick button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === cond)));
     $("#se-src").textContent = c.src;
+    $("#se-grid").style.display = all.length ? "" : "none";   // no placebo-controlled side-effect table for this use
     $("#sigwrap").style.display = c.sig.length ? "" : "none";
     $("#sig").innerHTML = c.sig.map((r, j) => row(r, j, true, max)).join("");
     $("#ns-h").style.display = c.ns.length ? "" : "none";
