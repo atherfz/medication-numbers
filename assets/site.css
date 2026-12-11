@@ -1,0 +1,84 @@
+/* Shared stylesheet for the medicine pages (generated site; source: src/pml/site_assets/site.css).
+   Taken from the approved Abilify, Rexulti and Seroquel draft sheets (outputs/handout_drafts/).
+   TYPE Atkinson Hyperlegible (built for low-vision readability) 700 + 400
+   COLOUR white paper, deep indigo header field, coral for harm, green for benefit, slate for "anyway" */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10122a);--ink:light-dark(#16182d,#eceefc);--muted:light-dark(#545873,#a8acd0);
+--head:light-dark(#22265e,#1b1e4a);--headink:#ffffff;--headmuted:#c9cbf0;
+--extra:light-dark(#d9482a,#ff7a55);--base:light-dark(#8a90b8,#7a80b0);--empty:light-dark(#e4e6f1,#2a2e55);
+--good:light-dark(#23805f,#4fc59a);--panel:light-dark(#f4f5fb,#191c3a);--rule:light-dark(#dcdeec,#2f3360)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px)}
+h2{font-size:clamp(26px,3vw,32px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 10px;max-width:68ch}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.head{background:var(--head);color:var(--headink)}
+.head p{color:var(--headmuted)}
+.draft{display:inline-block;background:#ffd9cc;color:#5a1a08;border-radius:6px;padding:4px 10px;font-size:14px;margin-bottom:16px}
+.lede{font-size:19px;margin-top:12px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pick span{width:100%;font-size:15px;color:var(--headmuted)}
+.pick button{font:inherit;font-size:16px;min-height:46px;padding:8px 18px;border-radius:999px;border:2px solid #8c90d6;background:transparent;color:#fff;cursor:pointer}
+.pick button[aria-pressed=true]{background:#fff;color:#22265e;border-color:#fff;font-weight:700}
+.pick button:focus-visible,.se:focus-visible{outline:3px solid #ffb199;outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:start}
+.fig{background:var(--panel);border-radius:14px;padding:20px;margin:0}
+@media(min-width:901px){.grid .fig{position:sticky;top:16px}}
+.arr{display:block;width:100%;max-width:440px;margin:6px auto 12px;aspect-ratio:100/120}
+.cap{font-size:18px}
+.cap b{white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--muted);margin-top:8px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.nn{margin-top:10px;font-size:15px;color:var(--muted)}
+.list h3{margin-top:18px}
+.note{font-size:15px;color:var(--muted)}
+.se{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--rule);padding:12px 8px;cursor:pointer;border-radius:8px}
+.se:hover{background:var(--panel)}
+.se[aria-pressed=true]{background:var(--panel);box-shadow:inset 4px 0 0 var(--extra)}
+.se .nm{font-weight:700}
+.se .nm small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.se .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.se .num small{display:block;font-size:14px;color:var(--muted)}
+.bars{grid-column:1/-1;display:grid;gap:3px}
+.bars div{height:7px;border-radius:4px}
+.ns .nm{font-weight:400}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.card{background:var(--panel);border-radius:14px;padding:18px 20px}
+.card.alert{box-shadow:inset 0 0 0 2px var(--extra)}
+.big{font-size:clamp(30px,4vw,40px);font-weight:700;line-height:1.05;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.big .vs{font-size:18px;font-weight:400;color:var(--muted)}
+.ben{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,44px);align-items:start}
+.ben.flat{grid-template-columns:repeat(auto-fit,minmax(18em,1fr))}
+.ben .arr{max-width:340px}
+.alt{background:var(--panel)}
+.alt .fig{background:var(--bg)}
+.src{font-size:15px;color:var(--muted)}
+.src ul{margin:6px 0 0;padding-left:1.2em}
+.src li{margin:4px 0}
+@media(max-width:900px){.grid,.ben{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.pick button{flex:1 1 auto}.fig{padding:16px}}
+@media(prefers-reduced-motion:no-preference){.arr use{transition:fill .25s}}
+/* site chrome: slim top bar (the page sits under the blog's own header when embedded) */
+.top{background:var(--head);border-bottom:1px solid #3a3f86;padding:0 max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;min-height:46px}
+.top a{color:#dfe0fb;text-decoration:none;font-size:16px;padding:10px 0}
+.top a:hover,.top a[aria-current=page]{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.top a:focus-visible{outline:3px solid #ffb199;outline-offset:2px}
+a{color:inherit}
+.reviewed{font-size:14px;color:var(--headmuted);margin-top:14px}
+.foot{font-size:14px;color:var(--muted)}
+/* medicines index */
+.meds{display:grid;grid-template-columns:repeat(auto-fill,minmax(16em,1fr));gap:14px;margin-top:8px}
+.med{display:block;background:var(--panel);border-radius:14px;padding:16px 18px;text-decoration:none}
+.med:hover{box-shadow:inset 0 0 0 2px var(--base)}
+.med b{display:block;font-size:20px}
+.med span{display:block;color:var(--muted);font-size:15px}
+.group{margin-top:26px}
+.more{font:inherit;font-size:15px;color:inherit;background:none;border:1px solid var(--rule);border-radius:999px;padding:8px 16px;margin-top:10px;cursor:pointer}
+.more:hover{background:var(--panel)}
+.more:focus-visible{outline:3px solid #ffb199;outline-offset:2px}
