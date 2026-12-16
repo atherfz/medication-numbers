@@ -86,7 +86,11 @@ a{color:inherit}
 .more{font:inherit;font-size:15px;color:inherit;background:none;border:1px solid var(--rule);border-radius:999px;padding:8px 16px;margin-top:10px;cursor:pointer}
 .more:hover{background:var(--panel)}
 .more:focus-visible{outline:3px solid #ffb199;outline-offset:2px}
-.banner{background:#ffe9a8;color:#3d2c00;border-radius:8px;padding:10px 14px;font-size:16px;max-width:68ch;margin-top:14px}
+.head .banner,.banner{background:#ffe9a8;color:#3d2c00;border-radius:8px;padding:10px 14px;font-size:16px;max-width:68ch;margin-top:14px}
 .forms{font-size:16px;margin-top:10px}
 .forms a{color:#fff;text-underline-offset:4px}
 .group h2{font-size:24px;margin:8px 0 12px}
+.listedwrap{margin-top:16px}
+.listed{list-style:none;margin:10px 0 0;padding:0}
+.listed li{padding:8px 0;border-top:1px solid var(--rule);font-weight:700}
+.listed small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
