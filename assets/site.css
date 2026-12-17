@@ -91,6 +91,24 @@ a{color:inherit}
 .forms a{color:#fff;text-underline-offset:4px}
 .group h2{font-size:24px;margin:8px 0 12px}
 .listedwrap{margin-top:16px}
+/* contraindications section (src/pml/site_contra.py) */
+:root{--ci-maoi:light-dark(#b3361b,#ff8a6a);--ci-drug:light-dark(#8a4b00,#f2b05e);--ci-cond:light-dark(#2d5fa8,#8ab4f8);
+--ci-allergy:light-dark(#7a3fa0,#d0a2f0);--ci-preg:light-dark(#23805f,#4fc59a)}
+.contra{border-bottom:1px solid var(--rule);scroll-margin-top:8px}
+.contra h3{margin:24px 0 8px}
+.ci{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
+.ci li{--c:var(--muted);background:var(--bg);border-radius:14px;padding:14px 18px 14px 20px;box-shadow:inset 5px 0 0 var(--c)}
+.ci-tags{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:2px}
+.ci-tag{--c:var(--muted);font-size:14px;font-weight:700;color:var(--c)}
+.ci .ci-maoi,.ci li.ci-maoi{--c:var(--ci-maoi)}.ci .ci-drug,.ci li.ci-drug{--c:var(--ci-drug)}.ci .ci-cond,.ci li.ci-cond{--c:var(--ci-cond)}
+.ci .ci-allergy,.ci li.ci-allergy{--c:var(--ci-allergy)}.ci .ci-preg,.ci li.ci-preg{--c:var(--ci-preg)}
+.ci-text{max-width:68ch}
+.ci-ref{font-size:14px;color:var(--muted);margin-top:4px}
+.ci-lead{font-style:italic;margin:18px 0 0}
+.contra h3+.ci-lead{margin-top:0}
+.ci-none{background:var(--bg);border-radius:14px;padding:14px 20px;margin-top:14px}
+.ci-note{border-left:3px solid var(--rule);padding-left:14px}
 .listed{list-style:none;margin:10px 0 0;padding:0}
 .listed li{padding:8px 0;border-top:1px solid var(--rule);font-weight:700}
 .listed small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.ci-src{font-size:15px;color:var(--muted);margin-top:18px}
