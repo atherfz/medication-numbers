@@ -21,6 +21,7 @@ p{margin:0 0 10px;max-width:68ch;text-wrap:pretty}
 .head p{color:var(--headmuted)}
 .draft{display:inline-block;background:#ffd9cc;color:#5a1a08;border-radius:6px;padding:4px 10px;font-size:14px;margin-bottom:16px}
 .lede{font-size:19px;margin-top:12px}
+.aka{font-size:17px;margin-top:8px;color:#dfe0fb}
 .pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .pick span{width:100%;font-size:15px;color:var(--headmuted)}
 .pick button{font:inherit;font-size:16px;min-height:46px;padding:8px 18px;border-radius:999px;border:2px solid #8c90d6;background:transparent;color:#fff;cursor:pointer}
