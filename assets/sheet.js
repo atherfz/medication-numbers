@@ -66,6 +66,8 @@
       icons($("#barr"), b.arr.groups);
     } else ben.innerHTML = b.html;
     $("#long").innerHTML = c.cards + D.common;
+    // mark the dose row(s) for the chosen condition (data-v lists the condition keys a row applies to)
+    document.querySelectorAll("table.dose tbody tr").forEach(r => r.classList.toggle("on", (r.dataset.v || "").split(" ").includes(cond)));
   }
 
   document.querySelector(".pick").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cond = b.dataset.c; history.replaceState(null, "", "#" + cond); render(); });

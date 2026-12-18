@@ -98,7 +98,7 @@ a{color:inherit}
 .contra{border-bottom:1px solid var(--rule);scroll-margin-top:8px}
 .contra h3{margin:24px 0 8px}
 .ci{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
-.ci li{--c:var(--muted);background:var(--bg);border-radius:14px;padding:14px 18px 14px 20px;box-shadow:inset 5px 0 0 var(--c)}
+.ci li{--c:var(--muted);background:var(--panel);border-radius:14px;padding:14px 18px 14px 20px;box-shadow:inset 5px 0 0 var(--c)}
 .ci-tags{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:2px}
 .ci-tag{--c:var(--muted);font-size:14px;font-weight:700;color:var(--c)}
 .ci .ci-maoi,.ci li.ci-maoi{--c:var(--ci-maoi)}.ci .ci-drug,.ci li.ci-drug{--c:var(--ci-drug)}.ci .ci-cond,.ci li.ci-cond{--c:var(--ci-cond)}
@@ -107,9 +107,30 @@ a{color:inherit}
 .ci-ref{font-size:14px;color:var(--muted);margin-top:4px}
 .ci-lead{font-style:italic;margin:18px 0 0}
 .contra h3+.ci-lead{margin-top:0}
-.ci-none{background:var(--bg);border-radius:14px;padding:14px 20px;margin-top:14px}
+.ci-none{background:var(--panel);border-radius:14px;padding:14px 20px;margin-top:14px}
 .ci-note{border-left:3px solid var(--rule);padding-left:14px}
 .listed{list-style:none;margin:10px 0 0;padding:0}
 .listed li{padding:8px 0;border-top:1px solid var(--rule);font-weight:700}
 .listed small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
 .ci-src{font-size:15px;color:var(--muted);margin-top:18px}
+/* doses section (src/pml/site_dosing.py); the row for the chosen condition is marked by sheet.js */
+.dose{scroll-margin-top:8px}
+table.dose{width:100%;max-width:980px;border-collapse:separate;border-spacing:0;margin:14px 0 12px;background:var(--bg);border-radius:14px;overflow:hidden;font-size:16px}
+table.dose th,table.dose td{text-align:left;vertical-align:top;padding:11px 14px;border-top:1px solid var(--rule)}
+table.dose thead th{border-top:0;font-size:14px;color:var(--muted);font-weight:700}
+table.dose tbody th{font-weight:700}
+table.dose td:last-child{font-weight:700;min-width:9.5em}
+table.dose tbody th{min-width:9em}
+table.dose tr.on th,table.dose tr.on td{background:light-dark(#eef0fb,#23275a)}
+table.dose tr.on th{box-shadow:inset 5px 0 0 var(--good)}
+@media (max-width:640px){
+  table.dose thead{display:none}
+  table.dose,table.dose tbody,table.dose tr,table.dose th,table.dose td{display:block}
+  table.dose tr{border-top:1px solid var(--rule);padding:6px 0}
+  table.dose tr:first-child{border-top:0}
+  table.dose th,table.dose td{border:0;padding:4px 16px}
+  table.dose tbody th{padding-top:8px}
+  table.dose td::before{content:attr(data-h) ": ";font-weight:400;color:var(--muted)}
+  table.dose tr.on th{box-shadow:none}
+  table.dose tr.on{box-shadow:inset 5px 0 0 var(--good)}
+}
